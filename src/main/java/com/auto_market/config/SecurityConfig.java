@@ -20,7 +20,6 @@ public class SecurityConfig {
 
     private final UserDetailsService userDetailsService;
 
-    // Inyección de dependencias por constructor
     public SecurityConfig(UserDetailsService userDetailsService) {
         this.userDetailsService = userDetailsService;
     }
@@ -28,24 +27,24 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
+                // Habilitamos CORS para que Spring Security use la configuración de CorsConfig
+                .cors(cors -> {})
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/auth/**").permitAll() // Rutas públicas como login y registro
-                        .anyRequest().authenticated() // Todo lo demás requiere token
+                        .requestMatchers("/api/auth/**").permitAll() // Rutas públicas
+                        .anyRequest().authenticated()
                 )
                 .sessionManagement(session -> session
-                        .sessionCreationPolicy(SessionCreationPolicy.STATELESS) // Política JWT
+                        .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
                 );
-
-        // NOTA: Cuando terminemos el JwtAuthenticationFilter, lo conectaremos en este espacio.
 
         return http.build();
     }
 
     @Bean
     public AuthenticationProvider authenticationProvider() {
-        // CORRECCIÓN APLICADA: Pasamos el UserDetailsService directamente en el constructor
-        DaoAuthenticationProvider provider = new DaoAuthenticationProvider(userDetailsService);
+        DaoAuthenticationProvider provider = new DaoAuthenticationProvider();
+        provider.setUserDetailsService(userDetailsService);
         provider.setPasswordEncoder(passwordEncoder());
         return provider;
     }

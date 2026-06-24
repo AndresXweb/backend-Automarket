@@ -10,6 +10,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 import java.util.Collection;
 import java.util.List;
 import java.time.LocalDate;
+import java.time.LocalDateTime; // IMPORTANTE: Agregado para la hora de expiración
 
 @Entity
 @Table(name = "usuarios")
@@ -40,6 +41,11 @@ public class Usuario implements UserDetails {
     private String whatsapp;
     private Boolean verificadoEmail;
     private Boolean verificadoTelefono;
+
+    // --- NUEVOS CAMPOS PARA RECUPERACIÓN DE CONTRASEÑA ---
+    private String tokenPassword;
+    private LocalDateTime fechaExpiracionToken;
+    // -----------------------------------------------------
 
     @ManyToOne
     @JoinColumn(name = "tipo_documento_id")

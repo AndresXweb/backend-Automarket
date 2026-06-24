@@ -7,14 +7,13 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 /**
  * @Configuration: Esta anotación le indica a Spring que esta clase
- * es una fuente de definiciones de beans (configuración para el contexto de la app).
+ * es una fuente de definiciones de beans.
  */
 @Configuration
 public class CorsConfig {
 
     /**
      * @Bean: Registra el objeto que retorna este método dentro del contenedor de Spring.
-     * WebMvcConfigurer permite personalizar la configuración de Spring MVC (como CORS).
      */
     @Bean
     public WebMvcConfigurer corsConfigurer() {
@@ -23,18 +22,16 @@ public class CorsConfig {
             public void addCorsMappings(CorsRegistry registry) {
                 // registry.addMapping("/**") aplica esta configuración a todas las rutas de tu API.
                 registry.addMapping("/**")
-                        // allowedOrigins: Define qué dominios externos pueden consumir tu API.
-                        // Solo permitimos el puerto 5173 (Vite), lo cual es una buena práctica de seguridad.
-                        .allowedOrigins("http://localhost:5173")
+                        // allowedOrigins: Permitimos ambos puertos de Vite (5173 y 5175)
+                        .allowedOrigins("http://localhost:5173", "http://localhost:5175")
 
                         // allowedMethods: Lista los verbos HTTP que el frontend puede usar.
                         .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
 
-                        // allowedHeaders: Permite enviar cualquier cabecera en la petición (como el token JWT).
+                        // allowedHeaders: Permite enviar cualquier cabecera en la petición.
                         .allowedHeaders("*")
 
-                        // allowCredentials: Permite que el navegador envíe cookies o credenciales de autenticación.
-                        // Necesario para que el Frontend mantenga la sesión o envíe credenciales de forma segura.
+                        // allowCredentials: Permite enviar credenciales (como el Token JWT).
                         .allowCredentials(true);
             }
         };
